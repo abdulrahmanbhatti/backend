@@ -46,3 +46,7 @@ const getData = async () => {
   console.log(posts);
 };
 getData();
+
+
+
+

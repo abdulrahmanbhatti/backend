@@ -10,6 +10,7 @@
         action="/listings"
         class="needs-validation"
         novalidate
+        enctype="multipart/form-data"
       >
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
@@ -32,9 +33,9 @@
           ></textarea>
           <div class="invalid-feedback">Please enter a short description</div>
         </div>
+
         <div class="mb-3">
-          <label for="image" class="form-lable">Image link </label>
-          <input type="text" name="listing[image]" class="form-control" />
+          <input type="file" name="listing[image]" class="form-control" />
         </div>
         <div class="row">
           <div class="mb-3 col-md-4">
