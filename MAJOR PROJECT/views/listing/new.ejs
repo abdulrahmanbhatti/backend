@@ -33,7 +33,6 @@
           ></textarea>
           <div class="invalid-feedback">Please enter a short description</div>
         </div>
-
         <div class="mb-3">
           <input type="file" name="listing[image]" class="form-control" />
         </div>
@@ -70,6 +69,17 @@
             required
           />
           <div class="invalid-feedback">Location should be valid</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select name="listing[category]" id="category" class="form-select" required>
+            <% const categories = ["Trending", "Rooms", "Iconic cities", "Mountains", "Castles", "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "Boats", "Beachfront", "Lakefront", "Cabins", "Treehouses", "Tropical", "Islands", "Ski-in/out", "Mansions", "Vineyards"]; %>
+            <% for(let cat of categories) { %>
+              <option value="<%= cat %>"><%= cat %></option>
+            <% } %>
+          </select>
+          <div class="invalid-feedback">Please select a category</div>
         </div>
 
         <button class="btn btn-dark edit-btn">Add list</button>

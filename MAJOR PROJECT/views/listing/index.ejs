@@ -1,31 +1,242 @@
 <%- layout("/layouts/boilerplate") %>
+  <style>
+    .filters-wrapper {
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
 
-  <body>
-    <h1>All Listings </h1>
-      <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
-        <% for(let list of listingData){%>
-          <!-- col -->
-          <a href="/listings/<%= list._id %>" class="link">
-            <div class="card cols listing_card">
-              <img src="<%= list.image.url %>" class="card-img-top" alt="list" style="height: 20rem;">
-              <div class="card-img-overlay">abcd</div>
-              <div class="card-body">
-                <p class="card-text">
-                  <b>
-                    <%=list.title %>
-                  </b>
-                  <br>
-                  &#8377; <%= list.price ? list.price.toLocaleString("en-IN") : "" %>
-                </p>
-              </div>
-            </div>
+    #filters {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      gap: 2.2rem;
+      padding: 0.6rem 0.5rem;
+      scrollbar-width: none;
+      /* Firefox */
+      width: 100%;
+    }
+
+    #filters::-webkit-scrollbar {
+      display: none;
+      /* Chrome, Safari, Opera */
+    }
+
+    .filter {
+      text-align: center;
+      opacity: 0.65;
+      cursor: pointer;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-bottom 0.2s ease;
+      user-select: none;
+      padding-bottom: 0.35rem;
+      border-bottom: 2.5px solid transparent;
+    }
+
+    .filter:hover {
+      opacity: 1;
+      color: #000;
+      border-bottom: 2.5px solid #bbb;
+      transform: translateY(-2px);
+    }
+
+    .filter.active-filter {
+      opacity: 1;
+      color: #000;
+      border-bottom: 2.5px solid #000;
+    }
+
+    .filter.active-filter p {
+      font-weight: 700;
+      color: #000;
+    }
+
+    .filter div {
+      font-size: 1.3rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .filter p {
+      font-size: 0.8rem;
+      margin: 0;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .scroll-btn {
+      background: #ffffff;
+      border: 1px solid #ced4da;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .scroll-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .scroll-btn-left {
+      margin-right: 0.6rem;
+    }
+
+    .scroll-btn-right {
+      margin-left: 0.6rem;
+    }
+
+    .active-filter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: #f1f3f5;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .active-filter-badge a {
+      color: #dc3545;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+
+  <div class="filters-wrapper">
+    <button class="scroll-btn scroll-btn-left" id="scrollLeftBtn" aria-label="Previous">
+      <i class="fa-solid fa-angle-left"></i>
+    </button>
+
+    <div id="filters">
+      <% const categories=[ { name: "Trending" , icon: "fa-solid fa-fire" }, { name: "Rooms" , icon: "fa-solid fa-bed"
+        }, { name: "Iconic cities" , icon: "fa-solid fa-mountain-city" }, { name: "Mountains" ,
+        icon: "fa-solid fa-mountain" }, { name: "Castles" , icon: "fa-brands fa-fort-awesome" }, { name: "Amazing pools"
+        , icon: "fa-solid fa-person-swimming" }, { name: "Camping" , icon: "fa-solid fa-campground" }, { name: "Farms" ,
+        icon: "fa-solid fa-cow" }, { name: "Arctic" , icon: "fa-regular fa-snowflake" }, { name: "Domes" ,
+        icon: "fa-solid fa-igloo" }, { name: "Boats" , icon: "fa-solid fa-ship" }, { name: "Beachfront" ,
+        icon: "fa-solid fa-umbrella-beach" }, { name: "Lakefront" , icon: "fa-solid fa-water" }, { name: "Cabins" ,
+        icon: "fa-solid fa-house-chimney-window" }, { name: "Treehouses" , icon: "fa-solid fa-tree" }, {
+        name: "Tropical" , icon: "fa-solid fa-sun" }, { name: "Islands" , icon: "fa-solid fa-earth-americas" }, {
+        name: "Ski-in/out" , icon: "fa-solid fa-person-skiing" }, { name: "Mansions" , icon: "fa-solid fa-building" }, {
+        name: "Vineyards" , icon: "fa-solid fa-wine-glass" } ]; %>
+
+        <% for (let cat of categories) { %>
+          <a href="<%= (typeof selectedCategory !== 'undefined' && selectedCategory === cat.name) ? '/listings' : '/listings?category=' + encodeURIComponent(cat.name) %>"
+            class="filter <%= (typeof selectedCategory !== 'undefined' && selectedCategory === cat.name) ? 'active-filter' : '' %>">
+            <div><i class="<%= cat.icon %>"></i></div>
+            <p>
+              <%= cat.name %>
+            </p>
           </a>
+          <% } %>
+    </div>
 
-          <% }%>
+    <button class="scroll-btn scroll-btn-right" id="scrollRightBtn" aria-label="Next">
+      <i class="fa-solid fa-angle-right"></i>
+    </button>
+  </div>
+
+  <% if (typeof selectedCategory !=='undefined' && selectedCategory) { %>
+    <div class="active-filter-badge">
+      <span>Filtered by: <b>
+          <%= selectedCategory %>
+        </b></span>
+      <a href="/listings" title="Clear filter">&times; Clear</a>
+    </div>
+    <% } %>
+
+      <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+        <% if (listingData && listingData.length> 0) { %>
+          <% for(let list of listingData){%>
+            <a href="/listings/<%= list._id %>" class="link">
+              <div class="card cols listing_card">
+                <img src="<%= (list.image && list.image.url) ? list.image.url : '' %>" class="card-img-top" alt="list" style="height: 20rem;">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                  <p class="card-text">
+                    <b>
+                      <%= list.title %>
+                    </b>
+                    <br>
+                    &#8377; <%= list.price ? list.price.toLocaleString("en-IN") : "" %> / night
+                  </p>
+                </div>
+              </div>
+            </a>
+            <% }%>
+              <% } else { %>
+                <div class="col-12 text-center mt-5 mb-5">
+                  <div style="font-size: 3rem; color: #fe424d; margin-bottom: 1rem;">
+                    <i class="fa-regular fa-compass"></i>
+                  </div>
+                  <h3>No listings found <%= (typeof selectedCategory !=='undefined' && selectedCategory) ? 'in "' +
+                      selectedCategory + '"' : '' %>
+                  </h3>
+                  <p class="text-muted">There are currently no listings matching this filter.</p>
+                  <a href="/listings" class="btn btn-dark mt-2">View All Listings</a>
+                </div>
+                <% } %>
       </div>
 
+      <script>
+        const filters = document.getElementById("filters");
+        const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+        const scrollRightBtn = document.getElementById("scrollRightBtn");
+        const activeFilter = document.querySelector(".filter.active-filter");
 
+        scrollLeftBtn.addEventListener("click", () => {
+          filters.scrollBy({ left: -250, behavior: "smooth" });
+        });
 
+        scrollRightBtn.addEventListener("click", () => {
+          filters.scrollBy({ left: 250, behavior: "smooth" });
+        });
 
+        if (activeFilter) {
+          setTimeout(() => {
+            activeFilter.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }, 150);
+        } else {
+          let isHovered = false;
+          setInterval(() => {
+            if (!isHovered && filters) {
+              if (filters.scrollLeft + filters.clientWidth >= filters.scrollWidth - 10) {
+                filters.scrollTo({ left: 0, behavior: "smooth" });
+              } else {
+                filters.scrollBy({ left: 180, behavior: "smooth" });
+              }
+            }
+          }, 2800);
 
-  </body>
+          filters.addEventListener("mouseenter", () => { isHovered = true; });
+          filters.addEventListener("mouseleave", () => { isHovered = false; });
+          filters.addEventListener("touchstart", () => { isHovered = true; }, { passive: true });
+          filters.addEventListener("touchend", () => { isHovered = false; });
+        }
+
+        filters.addEventListener("wheel", (evt) => {
+          if (evt.deltaY !== 0) {
+            evt.preventDefault();
+            filters.scrollLeft += evt.deltaY;
+          }
+        }, { passive: false });
+      </script>

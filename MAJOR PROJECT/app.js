@@ -1,8 +1,7 @@
 if (process.env.NODE_ENV != "production") {
   require("dotenv").config();
+  require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 }
-
-console.log(`Hello ${process.env.SECRETE}`);
 
 const express = require("express");
 const app = express();
@@ -15,6 +14,10 @@ const listingsRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/reviews.js");
 const userRouter = require("./routes/user.js");
 const session = require("express-session");
+const MongoStore =
+  require("connect-mongo").default ||
+  require("connect-mongo").MongoStore ||
+  require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const localStrategy = require("passport-local");
@@ -24,31 +27,75 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));
-app.use(express.static(path.join(__dirname, "/public")));
+app.use(express.static(path.join(__dirname, "public")));
 app.engine("ejs", ejsMate);
 
 // app.use(cookieParser("secretcode"));
+const dbUrl =
+  process.env.Db_URL ||
+  process.env.DB_URL ||
+  process.env.ATLASDB_URL ||
+  "mongodb://127.0.0.1:27017/wanderLust";
+const sessionSecret = process.env.SECRET || "secretCode";
 
-main()
-  .then(() => {
-    console.log("connected to DB");
-  })
-  .catch((err) => console.log(err));
+let cachedConn = global.__mongooseConnPromise;
 
-async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wanderLust");
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+  if (!cachedConn) {
+    cachedConn = mongoose
+      .connect(dbUrl)
+      .then((conn) => {
+        console.log("connected to DB");
+        return conn;
+      })
+      .catch((err) => {
+        cachedConn = null;
+        global.__mongooseConnPromise = null;
+        throw err;
+      });
+    global.__mongooseConnPromise = cachedConn;
+  }
+  return cachedConn;
 }
 
+connectDB().catch((err) => console.log(err));
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  crypto: {
+    secret: sessionSecret,
+  },
+  touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+  console.log("session error in mongo store", err);
+});
+
 const sessionOption = {
-  secret: "secretCode",
+  store,
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: true,
   cookie: {
-    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
   },
 };
+
+app.set("trust proxy", 1);
 app.use(session(sessionOption));
 app.use(flash());
 
@@ -59,8 +106,7 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
 app.get("/", (req, res) => {
-  console.dir(req.cookies);
-  res.send("Hi ! i am a root ");
+  res.redirect("/listings");
 });
 
 app.use((req, res, next) => {
@@ -88,10 +134,18 @@ app.use((req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
+  res.locals.success = res.locals.success || [];
+  res.locals.error = res.locals.error || [];
+  res.locals.currUser = res.locals.currUser || req.user || null;
   let { statusCode = 500, message = "Something went wrong!" } = err;
   res.status(statusCode).render("error.ejs", { message, err });
 });
 
-app.listen(3000, () => {
-  console.log("server is listening! ");
-});
+const port = process.env.PORT || 3000;
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`server is listening on port ${port}!`);
+  });
+}
+
+module.exports = app;

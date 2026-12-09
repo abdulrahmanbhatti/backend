@@ -92,3 +92,31 @@ body {
 .btns {
   display: flex;
 }
+
+#map {
+  height: 400px;
+  top: 0;
+  bottom: 0;
+  width: 80vh;
+}
+
+/* Search Bar */
+.search-btn {
+  background-color: #fe424d;
+  color: #fff;
+  border-radius: 25px;
+  padding: 0 1rem 0 1rem;
+}
+.search-btn:hover {
+  background-color: #e0323c;
+  color: #fff;
+}
+.search-btn i {
+  display: inline;
+  margin-right: 0.5rem;
+}
+.search-inp {
+  border-radius: 25px;
+  padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+  font-size: 0.95rem;
+}

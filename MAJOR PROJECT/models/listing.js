@@ -15,6 +15,31 @@ const listingSchema = new Schema({
   price: Number,
   location: String,
   country: String,
+  category: {
+    type: String,
+    enum: [
+      "Trending",
+      "Rooms",
+      "Iconic cities",
+      "Mountains",
+      "Castles",
+      "Amazing pools",
+      "Camping",
+      "Farms",
+      "Arctic",
+      "Domes",
+      "Boats",
+      "Beachfront",
+      "Lakefront",
+      "Cabins",
+      "Treehouses",
+      "Tropical",
+      "Islands",
+      "Ski-in/out",
+      "Mansions",
+      "Vineyards",
+    ],
+  },
   reviews: [
     {
       type: Schema.Types.ObjectId,
@@ -25,6 +50,17 @@ const listingSchema = new Schema({
   owner: {
     type: Schema.Types.ObjectId,
     ref: "User",
+  },
+  geometry: {
+    type: {
+      type: String,
+      enum: ["Point"],
+      required: true,
+    },
+    coordinates: {
+      type: [Number],
+      required: true,
+    },
   },
 });
 

@@ -8,6 +8,7 @@
       action="/listings/<%= listing._id %>?_method=PUT"
       class="needs-validation"
       novalidate
+      enctype="multipart/form-data"
     >
       <div class="mb-3">
         <label for="title" class="form-label">Title</label>
@@ -24,24 +25,31 @@
 
       <div class="mb-3">
         <label for="description" class="form-label">Description</label>
-        <textarea
-          name="listing[description]"
-          class="form-control"
-          required
-        ><%= listing.description %></textarea>
+        <textarea name="listing[description]" class="form-control" required>
+<%= listing.description %></textarea
+        >
         <div class="invalid-feedback">Please enter a short description</div>
       </div>
+      <% if (orgUrl) { %>
+      <div class="mb-3">
+        <label class="form-label"><b>Original Listing Image</b></label><br />
+        <img
+          src="<%= orgUrl %>"
+          alt="Original Listing Image"
+          class="img-thumbnail"
+          style="width: 250px; height: 180px; object-fit: cover; border-radius: 8px; filter: blur(1.5px);"
+        />
+      </div>
+      <% } %>
 
       <div class="mb-3">
-        <label for="image" class="form-label">Image link</label>
+        <label for="image" class="form-label"> Upload image</label>
         <input
-          type="text"
+          type="file"
           name="listing[image]"
           value="<%= listing.image ? (listing.image.url || listing.image) : '' %>"
           class="form-control"
-          required
         />
-        <div class="invalid-feedback">Please enter a valid image URL</div>
       </div>
 
       <div class="row">
@@ -80,6 +88,17 @@
           required
         />
         <div class="invalid-feedback">Location should be valid</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select name="listing[category]" id="category" class="form-select" required>
+          <% const categories = ["Trending", "Rooms", "Iconic cities", "Mountains", "Castles", "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "Boats", "Beachfront", "Lakefront", "Cabins", "Treehouses", "Tropical", "Islands", "Ski-in/out", "Mansions", "Vineyards"]; %>
+          <% for(let cat of categories) { %>
+            <option value="<%= cat %>" <%= listing.category === cat ? "selected" : "" %>><%= cat %></option>
+          <% } %>
+        </select>
+        <div class="invalid-feedback">Please select a category</div>
       </div>
 
       <button class="btn btn-dark edit-btn mt-3">Edit</button>

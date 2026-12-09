@@ -32,7 +32,14 @@ router.get("/new", isLoggedIn, renderNewForm);
 router
   .route("/:id")
   .get(wrapAcync(show))
-  .put(isLoggedIn, isOwner, validateListing, wrapAcync(update))
+  .put(
+    isLoggedIn,
+    isOwner,
+    upload.single("listing[image]"),
+    validateListing,
+
+    wrapAcync(update),
+  )
   .delete(isLoggedIn, isOwner, wrapAcync(deletes));
 
 router.get("/:id/edit", isLoggedIn, isOwner, wrapAcync(edit));

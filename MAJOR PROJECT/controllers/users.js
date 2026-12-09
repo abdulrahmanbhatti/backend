@@ -1,4 +1,4 @@
-﻿const User = require("../models/user");
+const User = require("../models/user");
 
 module.exports.signupForm = (req, res) => {
   res.render("user/signup.ejs");
@@ -18,7 +18,7 @@ module.exports.signup = async (req, res, next) => {
       if (err) {
         return next(err);
       }
-      req.flash("success", "you are login ");
+      req.flash("success", "Welcome to Wanderlust!");
       res.redirect("/listings");
     });
   } catch (e) {
@@ -42,7 +42,7 @@ module.exports.logout = (req, res, next) => {
     if (err) {
       return next(err);
     }
-    req.flash("success", "you are logout ");
+    req.flash("success", "you are logged out!");
     res.redirect("/listings");
   });
 };

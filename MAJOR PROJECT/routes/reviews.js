@@ -17,7 +17,7 @@ const Review = require("../models/review.js");
 const Listing = require("../models/listing.js");
 
 // Post Review Route
-router.post("/", validateReview, isLoggedIn, wrapAcync(create));
+router.post("/", isLoggedIn, validateReview, wrapAcync(create));
 
 // Delete Review Route
 router.delete("/:reviewId", isLoggedIn, isReviewAuthor, wrapAcync(deletes));
