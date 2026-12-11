@@ -1,3 +1,8 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Plus Jakarta Sans", sans-serif !important;
   display: flex;
@@ -8,44 +13,57 @@ body {
 .container {
   flex: 1;
 }
+
 .navbar {
-  height: 5rem;
+  min-height: 4.5rem;
   background-color: white;
 }
+
 .fa-compass {
   color: #fe424d;
   font-size: 2rem;
 }
+
 .nav-link {
   color: #222222 !important;
 }
+
 .f-info-links a {
   text-decoration: none;
   color: #222222;
+  margin: 0 0.5rem;
 }
+
 .f-info-links a:hover {
   text-decoration: underline;
 }
+
 .f-info {
-  height: 8rem;
+  min-height: 8rem;
+  padding: 1.25rem 1rem;
   background-color: #ebebeb;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  align-items: space-evenly;
+  align-items: center;
+  gap: 0.6rem;
   text-align: center;
 }
+
 .f-info-socials,
 .f-info-brand {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
+
 .f-info-socials i {
-  margin-right: 2rem;
+  margin: 0 0.85rem;
+  font-size: 1.25rem;
 }
+
 .f-info-links {
   width: 100%;
 }
@@ -53,7 +71,7 @@ body {
 .listing_card,
 .listing-card {
   border: none !important;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .card-img-top {
@@ -64,14 +82,19 @@ body {
 
 .listing_card .card-body,
 .listing-card .card-body {
-  padding: 0 !important;
+  padding: 0.5rem 0 0 0 !important;
 }
+
 .card-text p {
   font-weight: 400 !important;
 }
+
 .link {
   text-decoration: none;
+  color: inherit;
+  display: block;
 }
+
 .card-img-overlay {
   opacity: 0;
 }
@@ -80,24 +103,29 @@ body {
   opacity: 0.2;
   background-color: white;
 }
+
 .edit-btn {
   background-color: #fe424d !important;
   border: none !important;
 }
 
 .show-img {
-  height: 30vh;
+  height: 38vh;
+  min-height: 220px;
+  max-height: 420px;
+  object-fit: cover;
 }
 
 .btns {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 #map {
-  height: 400px;
-  top: 0;
-  bottom: 0;
-  width: 80vh;
+  height: 380px;
+  width: 100%;
+  border-radius: 12px;
 }
 
 /* Search Bar */
@@ -105,18 +133,40 @@ body {
   background-color: #fe424d;
   color: #fff;
   border-radius: 25px;
-  padding: 0 1rem 0 1rem;
+  padding: 0.45rem 1rem;
+  white-space: nowrap;
 }
+
 .search-btn:hover {
   background-color: #e0323c;
   color: #fff;
 }
+
 .search-btn i {
   display: inline;
-  margin-right: 0.5rem;
+  margin-right: 0.35rem;
 }
+
 .search-inp {
   border-radius: 25px;
-  padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+  padding: 0.5rem 1.25rem;
   font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-collapse {
+    background-color: #fff;
+    padding: 0.75rem 0 1rem;
+    border-top: 1px solid #eee;
+    margin-top: 0.5rem;
+  }
+
+  .show-img {
+    height: 260px;
+    min-height: 200px;
+  }
+
+  #map {
+    height: 280px;
+  }
 }

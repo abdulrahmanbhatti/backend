@@ -1,90 +1,88 @@
 <%- layout("/layouts/boilerplate") %>
 
-<body>
-  <br />
-  <h1>Create New list</h1>
-  <div class="row">
-    <div class="col-8 offset-2">
-      <form
-        method="post"
-        action="/listings"
-        class="needs-validation"
-        novalidate
-        enctype="multipart/form-data"
-      >
-        <div class="mb-3">
-          <label for="title" class="form-label">Title</label>
+<div class="row mt-3">
+  <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+    <h1 class="mb-3">Create New Listing</h1>
+    <form
+      method="post"
+      action="/listings"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          class="form-control"
+          required
+        />
+
+        <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Please enter a valid title</div>
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          class="form-control"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please enter a short description</div>
+      </div>
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Image</label>
+        <input type="file" name="listing[image]" class="form-control" />
+      </div>
+      <div class="row">
+        <div class="mb-3 col-12 col-md-4">
+          <label for="price" class="form-label">Price</label>
           <input
-            type="text"
-            name="listing[title]"
+            type="number"
+            name="listing[price]"
+            placeholder="1200"
             class="form-control"
             required
           />
-
-          <div class="valid-feedback">Title looks good!</div>
-          <div class="invalid-feedback">Please enter a valid title</div>
+          <div class="invalid-feedback">Price should be a valid number</div>
         </div>
-        <div class="mb-3">
-          <label for="description" class="form-label">Description</label>
-          <textarea
-            name="listing[description]"
-            class="form-control"
-            required
-          ></textarea>
-          <div class="invalid-feedback">Please enter a short description</div>
-        </div>
-        <div class="mb-3">
-          <input type="file" name="listing[image]" class="form-control" />
-        </div>
-        <div class="row">
-          <div class="mb-3 col-md-4">
-            <label for="price" class="form-label">Price </label>
-            <input
-              type="number"
-              name="listing[price]"
-              placeholder="1200"
-              class="form-control"
-              required
-            />
-            <div class="invalid-feedback">Price should be a valid number</div>
-          </div>
-          <div class="mb-3 col-md-8">
-            <label for="country" class="form-label">Country </label>
-            <input
-              type="text"
-              name="listing[country]"
-              class="form-control"
-              required
-            />
-            <div class="invalid-feedback">Country name should be valid</div>
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <label for="location" class="form-label">Location</label>
+        <div class="mb-3 col-12 col-md-8">
+          <label for="country" class="form-label">Country</label>
           <input
             type="text"
-            name="listing[location]"
+            name="listing[country]"
             class="form-control"
             required
           />
-          <div class="invalid-feedback">Location should be valid</div>
+          <div class="invalid-feedback">Country name should be valid</div>
         </div>
+      </div>
 
-        <div class="mb-3">
-          <label for="category" class="form-label">Category</label>
-          <select name="listing[category]" id="category" class="form-select" required>
-            <% const categories = ["Trending", "Rooms", "Iconic cities", "Mountains", "Castles", "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "Boats", "Beachfront", "Lakefront", "Cabins", "Treehouses", "Tropical", "Islands", "Ski-in/out", "Mansions", "Vineyards"]; %>
-            <% for(let cat of categories) { %>
-              <option value="<%= cat %>"><%= cat %></option>
-            <% } %>
-          </select>
-          <div class="invalid-feedback">Please select a category</div>
-        </div>
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Location should be valid</div>
+      </div>
 
-        <button class="btn btn-dark edit-btn">Add list</button>
-      </form>
-      <br /><br />
-    </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select name="listing[category]" id="category" class="form-select" required>
+          <% const categories = ["Trending", "Rooms", "Iconic cities", "Mountains", "Castles", "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "Boats", "Beachfront", "Lakefront", "Cabins", "Treehouses", "Tropical", "Islands", "Ski-in/out", "Mansions", "Vineyards"]; %>
+          <% for(let cat of categories) { %>
+            <option value="<%= cat %>"><%= cat %></option>
+          <% } %>
+        </select>
+        <div class="invalid-feedback">Please select a category</div>
+      </div>
+
+      <button class="btn btn-dark edit-btn">Add Listing</button>
+    </form>
+    <br /><br />
   </div>
-</body>
+</div>

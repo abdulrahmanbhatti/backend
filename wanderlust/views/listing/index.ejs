@@ -119,6 +119,33 @@
       text-decoration: none;
       font-weight: 700;
     }
+
+    .listing-thumb {
+      height: 20rem;
+    }
+
+    @media (max-width: 575.98px) {
+      #filters {
+        gap: 1.25rem;
+      }
+
+      .scroll-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .scroll-btn-left {
+        margin-right: 0.35rem;
+      }
+
+      .scroll-btn-right {
+        margin-left: 0.35rem;
+      }
+
+      .listing-thumb {
+        height: 16rem;
+      }
+    }
   </style>
 
   <div class="filters-wrapper">
@@ -164,24 +191,26 @@
     </div>
     <% } %>
 
-      <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mt-1">
         <% if (listingData && listingData.length> 0) { %>
           <% for(let list of listingData){%>
-            <a href="/listings/<%= list._id %>" class="link">
-              <div class="card cols listing_card">
-                <img src="<%= (list.image && list.image.url) ? list.image.url : '' %>" class="card-img-top" alt="list" style="height: 20rem;">
-                <div class="card-img-overlay"></div>
-                <div class="card-body">
-                  <p class="card-text">
-                    <b>
-                      <%= list.title %>
-                    </b>
-                    <br>
-                    &#8377; <%= list.price ? list.price.toLocaleString("en-IN") : "" %> / night
-                  </p>
+            <div class="col">
+              <a href="/listings/<%= list._id %>" class="link">
+                <div class="card listing_card h-100">
+                  <img src="<%= (list.image && list.image.url) ? list.image.url : '' %>" class="card-img-top listing-thumb" alt="list">
+                  <div class="card-img-overlay"></div>
+                  <div class="card-body">
+                    <p class="card-text">
+                      <b>
+                        <%= list.title %>
+                      </b>
+                      <br>
+                      &#8377; <%= list.price ? list.price.toLocaleString("en-IN") : "" %> / night
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </a>
+              </a>
+            </div>
             <% }%>
               <% } else { %>
                 <div class="col-12 text-center mt-5 mb-5">
